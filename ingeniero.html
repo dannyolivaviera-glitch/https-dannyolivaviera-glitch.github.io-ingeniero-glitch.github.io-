@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ingeniería Software - Portafolio</title>
+  <style>
+    :root{
+      --bg1:#0f172a; --bg2:#1e293b; --text:#ffffff;
+      --accent:#38bdf8; --card-bg: rgba(255,255,255,0.10);
+      --border: rgba(255,255,255,0.22);
+    }
+    body.light{
+      --bg1:#eef2ff; --bg2:#dbeafe; --text:#222;
+      --accent:#007bff; --card-bg: rgba(255,255,255,0.7);
+      --border: rgba(0,0,0,0.4);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Poppins',sans-serif;
+      background:linear-gradient(135deg,var(--bg1),var(--bg2));
+      color:var(--text);
+      overflow-x:hidden;
+      transition:background .35s ease,color .35s ease;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .background-img{
+      position:fixed; inset:0;
+      background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475');
+      background-size:cover; background-position:center; background-attachment:fixed;
+      opacity:0.18; z-index:-12;
+    }
+    .parallax-bg{
+      position:fixed; inset:0;
+      background-image:url('https://images.unsplash.com/photo-1537432376769-00a5ab24437c');
+      background-size:cover; background-position:center; opacity:.12; z-index:-11;
+      transition:transform .15s linear;
+    }
+
+    header{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:20px 40px;
+      backdrop-filter:blur(6px);
+    }
+    header h2{margin:0; font-weight:600; letter-spacing:1px}
+
+    .toggle-btn{
+      padding:10px 14px; border-radius:10px;
+      background:var(--card-bg); border:1px solid var(--border);
+      color:var(--text); cursor:pointer; backdrop-filter:blur(8px);
+    }
+
+    .glass{
+      width:88%; max-width:1100px;
+      margin:36px auto;
+      padding:30px;
+      border-radius:20px;
+      background:var(--card-bg);
+      border:1px solid var(--border);
+      backdrop-filter:blur(14px);
+      text-align:center;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    }
+
+    h1,h2,h3{margin:0 0 12px 0}
+    p,ul,li{margin:0 0 10px 0; line-height:1.6}
+    ul{padding-left:0; list-style:none}
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:18px;
+      justify-items:center;
+      margin-top:12px;
+    }
+
+    .card{
+      width:100%;
+      padding:18px;
+      border-radius:14px;
+      background: rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.06);
+      transition:transform .28s ease, box-shadow .28s ease;
+    }
+    .card:hover{ transform:translateY(-8px); box-shadow:0 14px 30px rgba(0,0,0,.35) }
+
+    .carousel{
+      width:100%; height:340px; max-width:980px; margin:auto;
+      border-radius:14px; overflow:hidden; position:relative;
+    }
+    .carousel img{ width:100%; height:100%; object-fit:cover; display:block }
+
+    .nav-btn{
+      position:absolute; top:50%; transform:translateY(-50%);
+      background:rgba(0,0,0,0.36); color:#fff; border:none;
+      padding:10px 14px; border-radius:10px; cursor:pointer;
+      font-size:20px;
+    }
+    .nav-prev{ left:16px } .nav-next{ right:16px }
+
+    .hover-carousel{ width:100%; max-width:980px; height:280px; margin:18px auto 0; overflow:hidden; border-radius:14px }
+    .hover-track{ display:flex; height:100%; transition:transform .6s ease-in-out }
+    .hover-track img{ width:100%; height:100%; object-fit:cover; flex:0 0 100% }
+
+    form{ display:flex; flex-direction:column; gap:12px; align-items:center; margin-top:8px }
+    input,textarea{
+      width:78%; max-width:720px; padding:12px 14px; border-radius:10px;
+      border:1px solid var(--border); outline:none; background:transparent; color:var(--text)
+    }
+    textarea{ min-height:120px; resize:vertical }
+    .btn{ padding:10px 16px; border-radius:10px; border:none; cursor:pointer; background:var(--accent); color:#00111c; font-weight:600 }
+
+    .dom-btn{ background:#3ddcff; color:#00111c; border:none; padding:10px 14px; border-radius:8px; cursor:pointer }
+    .dom-box{ min-height:44px; padding:10px; border-radius:8px; background:rgba(0,0,0,0.08); margin-top:8px; color:var(--text) }
+
+    @media (max-width:700px){
+      .glass{ width:94%; padding:20px }
+      .hover-carousel{ height:200px }
+      .carousel{ height:220px }
+      input,textarea{ width:92% }
+      header{ padding:16px 20px }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="background-img" aria-hidden="true"></div>
+  <div class="parallax-bg" aria-hidden="true"></div>
+
+  <!-- HEADER -->
+  <header>
+    <h2>💻 Ingeniería de Software</h2>
+    <div>
+      <button id="themeToggle" class="toggle-btn">🌙 Modo Oscuro</button>
+    </div>
+  </header>
+
+  <section class="glass" id="intro">
+    <h1>¿Qué hace un Ingeniero de Software?</h1>
+    <p>
+      Diseña, desarrolla, prueba y mantiene sistemas y aplicaciones. Usa arquitectura, buenas prácticas,
+      pruebas y metodologías para entregar software confiable y escalable.
+    </p>
+  </section>
+
+  <section class="glass">
+    <h2>Historia</h2>
+    <p>
+      Surgió en los 60 para atender la "crisis del software". Desde entonces evolucionó: metodologías, pruebas,
+      automatización, DevOps y microservicios.⚠️
+    </p>
+  </section>
+
+  <section class="glass">
+    <h2>Áreas de Especialización</h2>
+    <div class="grid">
+      <div class="card"><h3>✅Frontend</h3><p>React, Vue, UI/UX, accesibilidad</p></div>
+      <div class="card"><h3>✅Backend</h3><p>APIs, arquitectura, Java, Node, Python</p></div>
+      <div class="card"><h3>✅Cloud</h3><p>AWS, Azure, GCP, arquitecturas distribuidas</p></div>
+      <div class="card"><h3>✅DevOps</h3><p>CI/CD, Docker, Kubernetes, Terraform</p></div>
+      <div class="card"><h3>✅Ciberseguridad</h3><p>Auditorías, pentesting, protección</p></div>
+      <div class="card"><h3>✅IA / ML</h3><p>Modelos, NLP, data pipelines</p></div>
+    </div>
+  </section>
+
+  <section class="glass">
+    <h2>Metodologías y Ciclo de vida</h2>
+    <p>Modelos: Cascada, Ágil (Scrum/Kanban), DevOps, Prototipado.</p>
+    <ul>
+      <li><b>Requerimientos</b> → Diseño → Desarrollo → Pruebas → Deploy → Mantenimiento</li>
+    </ul>
+  </section>
+
+
+  <section class="glass">
+    <h2>Herramientas esenciales</h2>
+    <ul>
+      <li>VSCode, IntelliJ, Git, Docker, Postman, Jenkins, Terraform</li>
+    </ul>
+  </section>
+
+  <section class="glass">
+    <h2>Entornos del Desarrollador</h2>
+    <div class="carousel" id="classicCarousel">
+      <img id="slide" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c" alt="Entorno desarrollador">
+      <button class="nav-btn nav-prev" onclick="prev()">❮</button>
+      <button class="nav-btn nav-next" onclick="next()">❯</button>
+    </div>
+  </section>
+
+  <section class="glass" aria-label="Carrusel hover">
+    <h2>📷 Carrusel</h2>
+
+    <div class="hover-carousel" id="hoverCarousel" role="region" aria-roledescription="carrusel">
+      <div class="hover-track" id="hoverTrack" aria-live="polite">
+        <img src="https://images.cdn.edx.org/post1979-aprende_ingenieria_de_software.jpg" alt="Código en pantalla">
+        <img src="https://www.shutterstock.com/image-photo/asian-indian-developer-devops-team-260nw-2441844605.jpg" alt="Equipo trabajando">
+        <img src="https://cdn.euroinnova.edu.es/img/subidasEditor/sistemas-1610150990.webp" alt="Laptop y apuntes">
+        <img src="https://virtual.cuc.edu.co/hubfs/Imported_Blog_Media/habilidades_de_ingeniero_de_sistemas.webp" alt="Desarrollo y testing">
+      </div>
+    </div>
+  </section>
+
+  <section class="glass">
+    <h2>🧩 DOM — Interacciones</h2>
+
+    <div style="margin:10px 0;">
+      <label style="display:block;margin-bottom:8px">Cambiar título principal</label>
+      <input id="tituloInput" placeholder="Nuevo título..." />
+      <button class="dom-btn" onclick="cambiarTitulo()">Cambiar título</button>
+    </div>
+
+    <hr style="opacity:.08;margin:18px 0"/>
+
+    <div style="margin:10px 0;">
+      <label style="display:block;margin-bottom:8px">Añade lenguajes o tecnologías</label>
+      <input id="lengInput" placeholder="Ej: JavaScript" />
+      <button class="dom-btn" onclick="agregarLenguaje()">Agregar</button>
+      <ul id="listaLenguajes" style="margin-top:12px"></ul>
+    </div>
+
+    <hr style="opacity:.08;margin:18px 0"/>
+
+    <div style="margin:10px 0;">
+      <h3>✨ Frase motivadora</h3>
+      <div id="fraseBox" class="dom-box">Presiona "Nueva frase" para inspirarte</div>
+      <button class="dom-btn" onclick="nuevaFrase()">Nueva frase</button>
+    </div>
+  </section>
+
+
+  <section class="glass">
+    <h2>Contacta con un Ingeniero</h2>
+    <p>Envía tu consulta por WhatsApp o Correo</p>
+
+    <form id="contactForm" onsubmit="return false;">
+      <input id="name" type="text" placeholder="Nombre completo" required />
+      <input id="email" type="email" placeholder="Correo electrónico" required />
+      <textarea id="msg" placeholder="Mensaje" required></textarea>
+
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:6px">
+        <button class="btn" type="button" onclick="sendEmail()">📩 Enviar Email</button>
+        <button class="btn" type="button" onclick="sendWhatsApp()">💬 Enviar WhatsApp</button>
+      </div>
+    </form>
+  </section>
+
+  <footer style="padding:30px 0;text-align:center;opacity:.8">©2025 Demo Ingeniería Software</footer>
+
+  <script>
+
+    const themeBtn = document.getElementById('themeToggle');
+    themeBtn.addEventListener('click', ()=> {
+      document.body.classList.toggle('light');
+      themeBtn.textContent = document.body.classList.contains('light') ? '🌙 Modo Oscuro' : '☀️ Modo Claro';
+    });
+
+    const images = [
+      'https://web-media.cientifica.edu.pe/wp-content/medios/2023/10/05115129/vista-posterior-programador-trabajando-toda-noche-scaled.webp',
+      'https://upeu.edu.pe/facultad-de-ingenieria/wp-content/uploads/sites/5/2024/10/SOF-e1729545730660.jpg',
+      'https://colombia.unir.net/wp-content/uploads/sites/4/2021/08/developing-programmer-development-website-design-and-coding-picture-id1299719315.jpg'
+    ];
+    let index = 0;
+    const slide = document.getElementById('slide');
+
+    function next(){
+      index = (index + 1) % images.length;
+      if(slide) slide.src = images[index];
+    }
+    function prev(){
+      index = (index - 1 + images.length) % images.length;
+      if(slide) slide.src = images[index];
+    }
+
+    let hoverIndex = 0;
+    const hoverCarousel = document.getElementById('hoverCarousel');
+    const hoverTrack = document.getElementById('hoverTrack');
+    const hoverSlides = hoverTrack ? hoverTrack.children : [];
+    let hoverTimer = null;
+
+    function autoHover(){
+      if(!hoverTrack) return;
+      hoverIndex = (hoverIndex + 1) % hoverSlides.length;
+      hoverTrack.style.transform = `translateX(-${hoverIndex * 100}%)`;
+    }
+
+    if(hoverCarousel){
+      hoverCarousel.addEventListener('mouseenter', ()=>{
+   
+        if(!hoverTimer) hoverTimer = setInterval(autoHover, 1200);
+      });
+      hoverCarousel.addEventListener('mouseleave', ()=>{
+        clearInterval(hoverTimer); hoverTimer = null;
+      });
+    }
+
+    document.addEventListener('mousemove', e => {
+      const moveX = (e.clientX / window.innerWidth - 0.5) * 10;
+      const moveY = (e.clientY / window.innerHeight - 0.5) * 6;
+      const par = document.querySelector('.parallax-bg');
+      if(par) par.style.transform = `translate(${moveX}px, ${moveY}px) scale(1.05)`;
+    });
+
+    function sendWhatsApp(){
+      const name = document.getElementById('name').value || 'Anonimo';
+      const msg  = encodeURIComponent(document.getElementById('msg').value || '');
+      const phone = '51936082517'; // modifícalo si necesitas otro número
+      window.open(`https://wa.me/${phone}?text=Hola%20soy%20${encodeURIComponent(name)}%0A${msg}`, '_blank');
+    }
+    function sendEmail(){
+      const name = encodeURIComponent(document.getElementById('name').value || 'Anonimo');
+      const email = encodeURIComponent(document.getElementById('email').value || '');
+      const msg = encodeURIComponent(document.getElementById('msg').value || '');
+      window.location.href = `mailto:soporte@ingenierosoftware.com?subject=Consulta de ${name}&body=${msg}%0A%0ACorreo:${email}`;
+    }
+
+    function cambiarTitulo(){
+      const nuevo = document.getElementById('tituloInput').value.trim();
+      if(!nuevo) return alert('Escribe un título');
+      // cambia el H1 principal (mantenemos H2 header)
+      const h1 = document.querySelector('section.glass h1') || document.querySelector('h1');
+      if(h1) h1.textContent = '💻 ' + nuevo;
+    }
+
+    function agregarLenguaje(){
+      const inpt = document.getElementById('lengInput');
+      const val = inpt.value.trim();
+      if(!val) return;
+      const ul = document.getElementById('listaLenguajes');
+      const li = document.createElement('li');
+      li.textContent = '📌 ' + val;
+  
+      const btn = document.createElement('button');
+      btn.textContent = 'Eliminar';
+      btn.style.marginLeft = '10px';
+      btn.onclick = () => li.remove();
+      li.appendChild(btn);
+      ul.appendChild(li);
+      inpt.value = '';
+    }
+
+    const frases = [
+      'El código es poesía escrita para máquinas ✨',
+      'La ingeniería transforma ideas en realidad 🚀',
+      'Un buen software cambia vidas 💡',
+      'Aprender hoy es programar el mañana 📚'
+    ];
+    function nuevaFrase(){
+      const box = document.getElementById('fraseBox');
+      const r = frases[Math.floor(Math.random()*frases.length)];
+      if(box) box.textContent = r;
+    }
+
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if(mq.matches && hoverTimer){ clearInterval(hoverTimer); hoverTimer = null; }
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
